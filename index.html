@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Babu Construction | Residential & Commercial Construction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #142b45;
+    --gold: #d6a84f;
+    --gold-soft: #ffefd7;
+    --gold-ink: #412d00;
+    --grey-bg: #f5f6f7;
+    --border: #e1e3e4;
+    --text: #5c5f60;
+    --ink: #252525;
+    --green: #15803d;
+    --blue-soft: #eaf1ff;
+    --shadow: 0 1px 2px rgba(0,0,0,0.05);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Lato', sans-serif; color: var(--text); background: #fff; line-height: 1.5; }
+  h1, h2, h3, .heading { font-family: 'Mulish', sans-serif; color: var(--navy); }
+  img, svg { display: block; max-width: 100%; }
+  a { text-decoration: none; color: inherit; }
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+  section { padding: 96px 0; }
+  .eyebrow { display: inline-block; background: var(--gold-soft); color: var(--gold-ink); font-family: 'Mulish', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: .65px; text-transform: uppercase; padding: 4px 12px; border-radius: 4px; margin-bottom: 8px; }
+  .section-title { font-size: 38px; letter-spacing: -.5px; line-height: 1.2; font-weight: 700; }
+  .section-sub { font-size: 16px; line-height: 25px; margin-top: 8px; }
+  .head-block { max-width: 672px; margin-bottom: 32px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 24px; border-radius: 8px; font-family: 'Mulish', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: .25px; border: 1px solid transparent; cursor: pointer; transition: opacity .2s; }
+  .btn:hover { opacity: .9; }
+  .btn-gold { background: var(--gold); color: var(--navy); }
+  .btn-white { background: #fff; color: var(--navy); }
+  .btn-green { background: var(--green); color: #fff; }
+  .btn-navy { background: var(--navy); color: #fff; }
+  .btn-outline { background: #fff; color: var(--navy); border-color: var(--navy); padding: 9px 17px; font-size: 13px; border-radius: 8px; }
+  .icon { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+  /* HERO */
+  .hero { position: relative; background: var(--navy); color: #fff; padding: 112px 0; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; background: linear-gradient(135deg, #1d3a5e 0%, #0d1d31 60%, #2a2016 100%); }
+  .hero-overlay { position: absolute; inset: 0; background: rgba(20,43,69,0.75); }
+  .hero-inner { position: relative; max-width: 768px; display: flex; flex-direction: column; gap: 24px; }
+  .hero-badge { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; background: rgba(20,43,69,.8); border: 1px solid rgba(214,168,79,.4); padding: 7px 13px; border-radius: 4px; color: var(--gold); font-family: 'Mulish', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: .6px; text-transform: uppercase; }
+  .hero h1 { color: #fff; font-size: 56px; line-height: 64px; letter-spacing: -1px; font-weight: 800; }
+  .hero p { color: rgba(255,255,255,.9); font-size: 18px; line-height: 28px; max-width: 680px; }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 16px; padding-top: 4px; }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 32px; align-items: center; }
+  .about-visuals { grid-column: 1 / span 6; display: flex; gap: 16px; }
+  .photo { border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; height: 320px; flex: 1; }
+  .photo.offset { margin-top: 32px; }
+  .ph-1 { background: linear-gradient(160deg, #3c5a7a, #142b45); }
+  .ph-2 { background: linear-gradient(200deg, #a98b5c, #5b4a33); }
+  .ph-3 { background: linear-gradient(135deg, #cfd6dd, #8a97a4); }
+  .ph-4 { background: linear-gradient(120deg, #6b7a86, #2d3a45); }
+  .ph-5 { background: linear-gradient(150deg, #b7a58a, #6d5c45); }
+  .ph-6 { background: linear-gradient(170deg, #9db3c8, #3e5870); }
+  .about-copy { grid-column: 7 / span 6; display: flex; flex-direction: column; gap: 24px; }
+  .about-copy p { font-size: 18px; line-height: 28px; color: var(--text); }
+  .pillars { display: flex; gap: 16px; }
+  .pillar { flex: 1; background: var(--grey-bg); border: 1px solid var(--border); border-radius: 12px; padding: 25px; }
+  .pillar-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; color: var(--navy); }
+  .pillar-head h3 { font-size: 17px; font-weight: 700; }
+  .pillar p { font-size: 14px; line-height: 21px; }
+  .pillar .icon { color: var(--navy); width: 22px; height: 22px; }
+  .quality { background: var(--navy); color: #fff; border-radius: 12px; padding: 24px; display: flex; gap: 16px; }
+  .quality h3 { color: #fff; font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+  .quality p { color: rgba(255,255,255,.85); font-size: 14px; line-height: 21px; }
+  .quality .icon { color: var(--gold); width: 26px; height: 26px; margin-top: 2px; }
+
+  /* SERVICES */
+  .services { background: var(--grey-bg); }
+  .card-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px; }
+  .card { background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+  .card .thumb { aspect-ratio: 4/3; }
+  .card-body { padding: 24px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .card-body h3 { font-size: 20px; line-height: 28px; font-weight: 700; }
+  .card-body p { font-size: 16px; line-height: 25px; }
+  .card-foot { margin-top: auto; padding-top: 11px; }
+  .link-more { display: inline-flex; align-items: center; gap: 4px; font-family: 'Mulish', sans-serif; font-weight: 700; font-size: 15px; color: var(--navy); }
+  .link-more .icon { width: 18px; height: 18px; }
+
+  /* PROJECTS */
+  .projects-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 32px; flex-wrap: wrap; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tab { font-family: 'Mulish', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: .5px; padding: 8px 16px; border-radius: 8px; background: var(--grey-bg); color: var(--ink); border: 0; cursor: pointer; }
+  .tab.active { background: var(--navy); color: #fff; }
+  .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px; }
+  .project { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; background: #fff; }
+  .project .thumb { aspect-ratio: 4/3; position: relative; }
+  .tag-sample { position: absolute; left: 12px; top: 12px; background: rgba(20,43,69,.9); color: #fff; font-family: 'Mulish', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: .5px; padding: 6px 10px; border-radius: 4px; }
+  .project-body { padding: 24px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .project-meta { display: flex; justify-content: space-between; align-items: center; }
+  .badge { background: var(--gold-soft); color: var(--gold-ink); font-family: 'Mulish', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: .5px; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; }
+  .loc { font-family: 'Courier New', monospace; font-size: 13px; color: var(--text); }
+  .project h3 { font-size: 20px; line-height: 28px; font-weight: 700; }
+  .project p { font-size: 14px; line-height: 21px; }
+  .project .btn-outline { margin-top: 8px; align-self: flex-start; }
+
+  /* WHY */
+  .dark { background: var(--navy); color: #fff; }
+  .dark .section-title { color: #fff; }
+  .dark .eyebrow { background: transparent; color: var(--gold); padding: 0; letter-spacing: .65px; }
+  .dark .section-sub { color: rgba(255,255,255,.8); }
+  .why-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px; }
+  .why-card { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15); border-radius: 12px; padding: 25px; display: flex; flex-direction: column; gap: 8px; }
+  .why-card .icon { width: 28px; height: 28px; color: var(--gold); }
+  .why-card h3 { color: #fff; font-size: 20px; font-weight: 700; line-height: 28px; }
+  .why-card p { color: rgba(255,255,255,.8); font-size: 14px; line-height: 21px; }
+
+  /* PROCESS */
+  .process { background: var(--grey-bg); }
+  .timeline { position: relative; display: flex; gap: 24px; }
+  .timeline::before { content: ""; position: absolute; left: 32px; right: 32px; top: 28px; height: 2px; background: #c5c7c8; }
+  .step { flex: 1; position: relative; display: flex; flex-direction: column; gap: 16px; }
+  .step-dot { width: 56px; height: 56px; border-radius: 9999px; background: var(--navy); border: 4px solid var(--grey-bg); display: flex; align-items: center; justify-content: center; color: #fff; position: relative; z-index: 1; }
+  .step.gold .step-dot { background: var(--gold); color: var(--navy); }
+  .step-dot .icon { width: 24px; height: 24px; }
+  .step small { font-family: 'Mulish', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: .5px; color: var(--gold); text-transform: uppercase; }
+  .step h3 { font-size: 17px; line-height: 24px; font-weight: 700; margin-top: 4px; }
+  .step p { font-size: 14px; line-height: 21px; margin-top: 4px; }
+
+  /* TESTIMONIALS */
+  .review-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px; }
+  .review { background: var(--grey-bg); border: 1px solid var(--border); border-radius: 12px; padding: 25px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 1px 1px rgba(0,0,0,.05); }
+  .stars { display: flex; gap: 4px; color: var(--gold); }
+  .stars svg { width: 18px; height: 18px; fill: var(--gold); stroke: var(--gold); }
+  .review blockquote { font-size: 16px; line-height: 25px; color: var(--ink); }
+  .review-foot { border-top: 1px solid var(--border); padding-top: 12px; display: flex; gap: 16px; align-items: center; }
+  .avatar { width: 48px; height: 48px; border-radius: 9999px; background: #c5c7c8; flex-shrink: 0; }
+  .review-foot strong { display: block; font-family: 'Mulish', sans-serif; color: var(--navy); font-size: 17px; }
+  .review-foot span { font-size: 14px; }
+
+  /* CONTACT */
+  .contact { background: var(--grey-bg); }
+  .contact-grid { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 32px; align-items: start; }
+  .contact-left { grid-column: 1 / span 5; display: flex; flex-direction: column; gap: 24px; }
+  .contact-right { grid-column: 6 / span 7; }
+  .info-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 25px; display: flex; flex-direction: column; gap: 16px; }
+  .info-row { display: flex; gap: 16px; align-items: center; }
+  .info-icon { width: 40px; height: 40px; border-radius: 8px; background: var(--blue-soft); display: flex; align-items: center; justify-content: center; color: var(--navy); flex-shrink: 0; }
+  .info-icon .icon { width: 20px; height: 20px; }
+  .info-row small { display: block; font-family: 'Mulish', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: .5px; color: var(--text); text-transform: uppercase; }
+  .info-row strong { font-family: 'Mulish', sans-serif; font-size: 17px; color: var(--navy); }
+  .btn-block { width: 100%; justify-content: center; }
+  .map-placeholder { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 25px; min-height: 176px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; }
+  .map-placeholder strong { font-family: 'Mulish', sans-serif; color: var(--navy); font-size: 17px; }
+  .map-placeholder p { font-size: 14px; line-height: 21px; max-width: 320px; }
+
+  .form-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 33px; box-shadow: 0 1px 1px rgba(0,0,0,.05); }
+  .form-card h3 { font-size: 26px; line-height: 34px; letter-spacing: -.25px; font-weight: 700; }
+  .form-card > p { font-size: 14px; line-height: 21px; margin: 4px 0 20px; }
+  .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field.full { grid-column: 1 / span 2; }
+  .field label { font-family: 'Mulish', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: .5px; color: var(--navy); }
+  .field input { border: 1px solid #c5c7c8; border-radius: 8px; padding: 16px 17px; font-family: 'Lato', sans-serif; font-size: 16px; color: var(--ink); outline: none; background: #fff; }
+  .field input:focus { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(20,43,69,.1); }
+  .form-submit { margin-top: 16px; width: 100%; background: var(--navy); color: #fff; border: 0; border-radius: 8px; padding: 14px 24px; font-family: 'Mulish', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: .25px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .form-submit:disabled { opacity: .6; cursor: not-allowed; }
+  .form-status { margin-top: 12px; font-size: 14px; min-height: 20px; text-align: center; }
+  .form-status.ok { color: var(--green); }
+  .form-status.err { color: #b42318; }
+
+  /* FAQ */
+  .faq { background: #fff; }
+  .faq-wrap { max-width: 896px; margin: 0 auto; padding: 0 32px; }
+  .faq-head { text-align: center; margin-bottom: 32px; }
+  .faq-head .eyebrow { display: inline-block; }
+  .faq-head .section-title { text-align: center; }
+  .faq-list { display: flex; flex-direction: column; gap: 16px; }
+  .faq-item { background: var(--grey-bg); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .faq-item summary { list-style: none; cursor: pointer; padding: 24px; display: flex; justify-content: space-between; align-items: center; font-family: 'Mulish', sans-serif; font-weight: 700; font-size: 17px; color: var(--navy); }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary .icon { width: 22px; height: 22px; color: var(--navy); transition: transform .2s; }
+  .faq-item[open] summary .icon { transform: rotate(180deg); }
+  .faq-item .answer { background: #fff; border-top: 1px solid var(--border); padding: 9px 24px 24px; font-size: 16px; line-height: 25px; }
+
+  footer { background: var(--navy); color: rgba(255,255,255,.7); text-align: center; padding: 24px; font-size: 14px; }
+
+  @media (max-width: 960px) {
+    .hero h1 { font-size: 40px; line-height: 48px; }
+    .about-visuals, .about-copy, .contact-left, .contact-right { grid-column: 1 / -1; }
+    .card-grid-3, .project-grid, .why-grid, .review-grid { grid-template-columns: 1fr 1fr; }
+    .timeline { flex-direction: column; }
+    .timeline::before { display: none; }
+    .pillars { flex-direction: column; }
+    .section-title { font-size: 30px; }
+  }
+  @media (max-width: 640px) {
+    section { padding: 64px 0; }
+    .container { padding: 0 20px; }
+    .card-grid-3, .project-grid, .why-grid, .review-grid, .form-grid { grid-template-columns: 1fr; }
+    .field.full { grid-column: auto; }
+    .about-visuals { flex-direction: column; }
+    .photo.offset { margin-top: 0; }
+    .hero { padding: 72px 0; }
+    .form-card { padding: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SECTION 1: HERO -->
+<header class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <span class="hero-badge">Residential &amp; Commercial Construction</span>
+      <h1>Building Your Dreams,<br>Creating Your Future.</h1>
+      <p>From concept to completion, Babu Construction delivers quality construction solutions with trust, precision, and commitment.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-gold" href="#contact">Start Your Project
+          <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-white" href="#contact">Get Free Consultation</a>
+        <a class="btn btn-green" href="https://wa.me/910000000000" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.2-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg>
+          WhatsApp Us
+        </a>
+        <a class="btn btn-gold" href="https://payments.cashfree.com/forms/getaudit" target="_blank" rel="noopener">Free Audit – ₹1</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- SECTION 2: ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visuals">
+        <div class="photo ph-1" role="img" aria-label="Engineers reviewing blueprints on site"></div>
+        <div class="photo offset ph-2" role="img" aria-label="Architectural stonework and timber facade"></div>
+      </div>
+      <div class="about-copy">
+        <div>
+          <span class="eyebrow">About Babu Construction</span>
+          <h2 class="section-title">Building Trust Through<br>Quality Construction.</h2>
+          <p style="margin-top:8px">Babu Construction is a dedicated residential and commercial construction company committed to delivering reliable, well-engineered building solutions. We partner closely with homeowners and businesses to turn architectural plans into enduring structures.</p>
+        </div>
+        <div class="pillars">
+          <div class="pillar">
+            <div class="pillar-head">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+              <h3>Our Mission</h3>
+            </div>
+            <p>To deliver structurally sound, aesthetically refined homes and commercial spaces on schedule, with transparent pricing and attentive site supervision.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-head">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+              <h3>Our Vision</h3>
+            </div>
+            <p>To be the most trusted construction partner in the region, recognized for engineering integrity, architectural craftsmanship, and lasting client relationships.</p>
+          </div>
+        </div>
+        <div class="quality">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <div>
+            <h3>Quality &amp; Safety Commitment</h3>
+            <p>Every project follows strict structural engineering codes, certified material testing, and daily on-site safety protocols to protect our workforce and your investment.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="head-block">
+      <span class="eyebrow">What We Build</span>
+      <h2 class="section-title">Our Construction Services</h2>
+      <p class="section-sub">Comprehensive engineering, architectural, and contracting services tailored for residential and commercial developments.</p>
+    </div>
+    <div class="card-grid-3">
+      <article class="card">
+        <div class="thumb ph-3" role="img" aria-label="Modern residential villa"></div>
+        <div class="card-body">
+          <h3>Residential Building Construction</h3>
+          <p>Turnkey custom homes, independent villas, and multi-family residences built for comfort, light, and generational durability.</p>
+          <div class="card-foot"><a class="link-more" href="#contact">Learn More <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="thumb ph-4" role="img" aria-label="Commercial office building"></div>
+        <div class="card-body">
+          <h3>Commercial Building Construction</h3>
+          <p>High-performance office complexes, retail showrooms, and commercial hubs engineered for operational efficiency and curb appeal.</p>
+          <div class="card-foot"><a class="link-more" href="#contact">Learn More <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="thumb ph-5" role="img" aria-label="Open-plan house renovation"></div>
+        <div class="card-body">
+          <h3>House Renovation</h3>
+          <p>Thoughtful structural remodeling, layout modernization, and space extensions that breathe new life into existing properties.</p>
+          <div class="card-foot"><a class="link-more" href="#contact">Learn More <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="thumb ph-6" role="img" aria-label="Architectural blueprints"></div>
+        <div class="card-body">
+          <h3>Architectural Planning</h3>
+          <p>Site-responsive floor plans, 3D elevation concepts, and permit-ready architectural drawings aligned with your vision.</p>
+          <div class="card-foot"><a class="link-more" href="#contact">Learn More <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="thumb ph-2" role="img" aria-label="Reinforced concrete structure"></div>
+        <div class="card-body">
+          <h3>Structural Construction</h3>
+          <p>Precision foundation work, RCC framing, and load-bearing steel engineering executed to rigorous safety and quality benchmarks.</p>
+          <div class="card-foot"><a class="link-more" href="#contact">Learn More <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="thumb ph-1" role="img" aria-label="Interior and exterior finishing"></div>
+        <div class="card-body">
+          <h3>Interior and Exterior Works</h3>
+          <p>Facade cladding, custom joinery, flooring, waterproofing, and architectural lighting that complete every building with polish.</p>
+          <div class="card-foot"><a class="link-more" href="#contact">Learn More <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: PROJECTS -->
+<section class="projects" id="projects">
+  <div class="container">
+    <div class="projects-head">
+      <div class="head-block" style="margin-bottom:0">
+        <span class="eyebrow">Portfolio Showcase</span>
+        <h2 class="section-title">Turning Visions Into Reality.</h2>
+        <p class="section-sub">Illustrative sample portfolio placeholders demonstrating our architectural capabilities across residential, commercial, and renovation scopes.</p>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-filter="all" role="tab">All Projects</button>
+        <button class="tab" data-filter="residential" role="tab">Residential Projects</button>
+        <button class="tab" data-filter="commercial" role="tab">Commercial Projects</button>
+        <button class="tab" data-filter="renovation" role="tab">Renovation Projects</button>
+      </div>
+    </div>
+    <div class="project-grid" id="projectGrid">
+      <article class="project" data-cat="residential">
+        <div class="thumb ph-3">
+          <span class="tag-sample">Sample Placeholder</span>
+        </div>
+        <div class="project-body">
+          <div class="project-meta"><span class="badge">Residential Projects</span><span class="loc">[Location Placeholder]</span></div>
+          <h3>Courtyard Villa Concept</h3>
+          <p>Illustrative sample two-story modern family residence featuring cantilevered shading, natural stone cladding, and open courtyard living.</p>
+          <button class="btn btn-outline">View Project</button>
+        </div>
+      </article>
+      <article class="project" data-cat="commercial">
+        <div class="thumb ph-4">
+          <span class="tag-sample">Sample Placeholder</span>
+        </div>
+        <div class="project-body">
+          <div class="project-meta"><span class="badge">Commercial Projects</span><span class="loc">[Location Placeholder]</span></div>
+          <h3>Apex Commercial Plaza Concept</h3>
+          <p>Illustrative sample three-story retail and office building with structural glass facade, accessible plaza entry, and flexible floor plates.</p>
+          <button class="btn btn-outline">View Project</button>
+        </div>
+      </article>
+      <article class="project" data-cat="renovation">
+        <div class="thumb ph-5">
+          <span class="tag-sample">Sample Placeholder</span>
+        </div>
+        <div class="project-body">
+          <div class="project-meta"><span class="badge">Renovation Projects</span><span class="loc">[Location Placeholder]</span></div>
+          <h3>Garden Extension Renovation</h3>
+          <p>Illustrative sample residential renovation integrating a steel-and-glass rear living pavilion with upgraded structural insulation and finishes.</p>
+          <button class="btn btn-outline">View Project</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: WHY CHOOSE US -->
+<section class="dark why" id="why">
+  <div class="container">
+    <div class="head-block">
+      <span class="eyebrow">Our Commitment</span>
+      <h2 class="section-title">Why Choose Babu Construction?</h2>
+      <p class="section-sub">Six foundational standards that guide every blueprint, site inspection, and client handover.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+        <h3>Quality Construction</h3>
+        <p>Grade-certified concrete, steel, and finishing materials paired with strict multi-stage structural quality checks.</p>
+      </div>
+      <div class="why-card">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <h3>Transparent Communication</h3>
+        <p>Clear itemized estimates, regular site progress updates, and direct access to your dedicated project lead.</p>
+      </div>
+      <div class="why-card">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg>
+        <h3>Professional Execution</h3>
+        <p>Experienced civil engineers, skilled tradespeople, and disciplined milestone scheduling from excavation to handover.</p>
+      </div>
+      <div class="why-card">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+        <h3>Customer-Focused Approach</h3>
+        <p>Tailored architectural and budget solutions built around how your family lives or how your business operates.</p>
+      </div>
+      <div class="why-card">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <h3>Safety Standards</h3>
+        <p>Compliant site safety gear, structural load verification, and clean, organized job sites at every phase.</p>
+      </div>
+      <div class="why-card">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
+        <h3>Attention to Detail</h3>
+        <p>Precision alignment in masonry, waterproofing, joinery, and exterior facades so every corner reflects lasting craft.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: PROCESS -->
+<section class="process" id="process">
+  <div class="container">
+    <div class="head-block">
+      <span class="eyebrow">How We Work</span>
+      <h2 class="section-title">Your Dream Project, Step by Step.</h2>
+      <p class="section-sub">A clear five-stage process designed to keep your build predictable, transparent, and stress-free.</p>
+    </div>
+    <div class="timeline">
+      <div class="step">
+        <div class="step-dot"><svg class="icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <div><small>Step 1</small><h3>Initial Consultation</h3><p>Discuss your goals, timeline, and budget with our team via form, call, or WhatsApp.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-dot"><svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div><small>Step 2</small><h3>Site Visit and Requirements</h3><p>Our engineers inspect plot dimensions, soil conditions, access, and structural requirements.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-dot"><svg class="icon" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
+        <div><small>Step 3</small><h3>Planning and Estimation</h3><p>Receive architectural layouts, material specifications, and a transparent, itemized quotation.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-dot"><svg class="icon" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg></div>
+        <div><small>Step 4</small><h3>Construction and Execution</h3><p>Disciplined site execution with regular milestone updates and quality-controlled workmanship.</p></div>
+      </div>
+      <div class="step gold">
+        <div class="step-dot"><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <div><small>Step 5</small><h3>Final Inspection and Handover</h3><p>Thorough walkthrough, quality sign-off, and key handover ready for you to move in.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 7: TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <div class="head-block">
+      <span class="eyebrow">Client Feedback</span>
+      <h2 class="section-title">What Our Clients Say.</h2>
+      <p class="section-sub">Sample testimonial placeholders illustrating client feedback formats. Verified client reviews will be published here.</p>
+    </div>
+    <div class="review-grid">
+      <div class="review">
+        <div class="stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+        </div>
+        <blockquote>"Placeholder feedback: The team kept us informed at every structural stage and delivered our family home with clean finishes and zero surprises."</blockquote>
+        <div class="review-foot"><div class="avatar"></div><div><strong>[Client Name Placeholder]</strong><span>Residential Homeowner</span></div></div>
+      </div>
+      <div class="review">
+        <div class="stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+        </div>
+        <blockquote>"Placeholder feedback: Professional site management and clear milestone scheduling allowed us to open our commercial space right on time."</blockquote>
+        <div class="review-foot"><div class="avatar"></div><div><strong>[Client Name Placeholder]</strong><span>Commercial Property Owner</span></div></div>
+      </div>
+      <div class="review">
+        <div class="stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+        </div>
+        <blockquote>"Placeholder feedback: From architectural planning to final interior finishes, Babu Construction handled our house renovation with care."</blockquote>
+        <div class="review-foot"><div class="avatar"></div><div><strong>[Client Name Placeholder]</strong><span>Renovation Client</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 8: CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-left">
+        <div>
+          <span class="eyebrow">Get in Touch</span>
+          <h2 class="section-title">Let's Build Your<br>Dream Together.</h2>
+          <p class="section-sub">Have a construction project in mind? Get in touch with our team to discuss your requirements.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-row">
+            <div class="info-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></div>
+            <div><small>Phone</small><strong>[Company Phone]</strong></div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon"><svg class="icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></div>
+            <div><small>Email</small><strong>[Company Email]</strong></div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div><small>Office Address</small><strong>[Company Address]</strong></div>
+          </div>
+          <a class="btn btn-green btn-block" href="https://wa.me/910000000000" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.2-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg>
+            Chat Directly on WhatsApp
+          </a>
+        </div>
+        <div class="map-placeholder">
+          <strong>Google Maps Location Placeholder</strong>
+          <p>Embed your verified Babu Construction office coordinates here for turn-by-turn directions.</p>
+        </div>
+      </div>
+
+      <div class="contact-right">
+        <form class="form-card" id="enquiryForm" autocomplete="on">
+          <h3>Request a Free Consultation</h3>
+          <p>Share your details below and our engineering team will respond within one business day.</p>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="name">Full Name</label>
+              <input id="name" name="name" type="text" placeholder="Enter your full name" required>
+            </div>
+            <div class="field">
+              <label for="phone">Phone Number</label>
+              <input id="phone" name="phone" type="tel" placeholder="+1 (555) 000-0000" required>
+            </div>
+            <div class="field">
+              <label for="email">Email Address</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" required>
+            </div>
+          </div>
+          <button type="submit" class="form-submit" id="submitBtn">
+            Request a Free Consultation
+            <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 9: FAQ -->
+<section class="faq" id="faq">
+  <div class="faq-wrap">
+    <div class="faq-head">
+      <span class="eyebrow">Common Questions</span>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>What types of construction projects do you handle? <svg class="icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="answer">We handle custom residential homes, multi-story commercial buildings, structural concrete and steel works, architectural planning, interior and exterior finishing, and full house renovations.</div>
+      </details>
+      <details class="faq-item">
+        <summary>How can I get a construction quotation? <svg class="icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="answer">Share your project details using the enquiry form or WhatsApp us. Our team will arrange a site visit and send an itemized quotation.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Do you provide house renovation services? <svg class="icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="answer">Yes. We offer structural remodeling, layout modernization, and space extensions for existing homes.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Can I discuss my building design requirements? <svg class="icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="answer">Absolutely. Our architects will work with you on floor plans, elevations, and permit-ready drawings aligned with your vision.</div>
+      </details>
+      <details class="faq-item">
+        <summary>How can I start my construction project? <svg class="icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="answer">Start with a free consultation. Once we understand your goals, timeline, and budget, we move to a site visit, planning, and estimation.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer>&copy; <span id="year"></span> Babu Construction. All rights reserved.</footer>
+
+<script>
+  // ---- Year ----
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ---- Project filter tabs ----
+  document.querySelectorAll('.tab').forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      document.querySelectorAll('.tab').forEach(function (t) { t.classList.remove('active'); });
+      tab.classList.add('active');
+      var filter = tab.getAttribute('data-filter');
+      document.querySelectorAll('#projectGrid .project').forEach(function (card) {
+        card.style.display = (filter === 'all' || card.getAttribute('data-cat') === filter) ? '' : 'none';
+      });
+    });
+  });
+
+  // ---- Enquiry form -> Google Sheets via Apps Script ----
+  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwtJuaE_oFvWZ07G6yZq6iA-4EPVbJYfGRdwCSX192v2Y0MQBhuMOE0QemN8ra1LdPUsQ/exec";
+
+  var form = document.getElementById('enquiryForm');
+  var btn = document.getElementById('submitBtn');
+  var statusEl = document.getElementById('formStatus');
+
+  function showSuccess() {
+    statusEl.className = 'form-status ok';
+    statusEl.textContent = 'Thank you! Our team will contact you within one business day.';
+    form.reset();
+    btn.disabled = false;
+  }
+
+  function showError() {
+    statusEl.className = 'form-status err';
+    statusEl.textContent = 'Something went wrong. Please try again or WhatsApp us.';
+    btn.disabled = false;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    btn.disabled = true;
+    statusEl.className = 'form-status';
+    statusEl.textContent = 'Sending...';
+
+    var name = document.getElementById('name').value.trim();
+    var email = document.getElementById('email').value.trim();
+    var phone = document.getElementById('phone').value.trim();
+
+    var url = SCRIPT_URL + "?" + new URLSearchParams({ name: name, email: email, phone: phone });
+
+    fetch(url, { method: "GET", mode: "no-cors" })
+      .then(() => showSuccess())
+      .catch(() => showError());
+  });
+</script>
+</body>
+</html>
